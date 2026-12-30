@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Noggin Quest: quick brain challenges</title>
+    <meta name="description" content="Solve quick puzzles, beat the clock and get a playful IQ-style score. Free, no sign-up." />
+    <meta name="theme-color" content="#0b7a70" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Noggin Quest" />
+    <meta property="og:description" content="Solve quick puzzles, beat the clock and get a playful IQ-style score. Free, no sign-up." />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Noggin, a round green mascot, next to the words: How sharp is your noggin?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      // Sets the theme before the first paint, so dark mode does not flash white.
+      ;(function () {
+        var theme
+        try {
+          theme = JSON.parse(localStorage.getItem('noggin-quest')).theme
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"><h1 class="loading">Noggin Quest</h1></div>
+    <noscript>Noggin Quest needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
